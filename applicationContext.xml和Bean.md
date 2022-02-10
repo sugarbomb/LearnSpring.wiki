@@ -1,0 +1,83 @@
+# applicationContext.xml和bean
+
+## 添加bean对象 并注值 
+``` 
+{
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+...
+  
+    <bean name="关键字" class="com.how2java.pojo.Category"> 通过关键字即可获取对象，
+        <property name="属性值1" value="属性值2" />  获取时即被注入了属性 
+    </bean>
+  
+</beans>
+}
+```
+## 用context对象 控制反转 
+```
+{    
+        ApplicationContext context = new ClassPathXmlApplicationContext(new String[] { "applicationContext.xml" });
+ 
+        T c = (T) context.getBean("关键字");
+         
+        System.out.println(c.getName());
+
+.....属性值1
+}
+```
+> applicationContext.xml是Spring的核心配置文件，  
+### 在Product对象a中注入另一个对象b
+```{
+
+    <bean name="a" class="com.aaaa">
+        <property name="name">
+    </bean>
+    <bean name="b" class="com.bbbb">
+        <property name="...>
+        <property ref="a" />
+    </bean>
+}
+```
+> 也可以在a.java的属性变量前加上**@Autowired**注解来实现注入对象的行为，  
+>> 除了@Autowired之外，@Resource也是常用的手段  
+ `` @Resource(name="c")``  
+``private Category category; ``  
+
+```{
+public class a{
+    private int id;
+    private String name;
+    @Autowired
+    private B b;
+
+    public int getId() {
+        return id;
+    }
+    ...
+}
+```
+> 在方法前也可以使用@Autowired
+```{    
+
+@Autowired
+    public void setB(B b) {
+        this.b = b;
+    }
+}
+```
+
+## 通过使用**注解**进行bean对象的声明  
+修改applicationContext.xml，什么都去掉，只新增：
+`` <context:component-scan base-package="com.how2java.pojo"/> ``
+```{<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+...
+    <context:component-scan base-package="com.how2java.pojo"/>
+     其作用是告诉Spring，bean都放在com.how2java.pojo这个包下
+</beans>
+}
+```
+### 为Product类加上@Component注解，即表明此类是bean
+``` @Component("p")```  
+```public class Product {```
