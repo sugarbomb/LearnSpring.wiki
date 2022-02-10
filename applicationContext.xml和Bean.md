@@ -17,19 +17,17 @@
 ## 用context对象 控制反转 
 ```
 {    
-        ApplicationContext context = new ClassPathXmlApplicationContext(new String[] { "applicationContext.xml" });
- 
-        T c = (T) context.getBean("关键字");
-         
-        System.out.println(c.getName());
+    ApplicationContext context = new ClassPathXmlApplicationContext(new String[] { "applicationContext.xml" });  
+    T c = (T) context.getBean("关键字");  
+    System.out.println(c.getName());
 
 .....属性值1
 }
 ```
 > applicationContext.xml是Spring的核心配置文件，  
 ### 在Product对象a中注入另一个对象b
-```{
-
+``` 
+{
     <bean name="a" class="com.aaaa">
         <property name="name">
     </bean>
