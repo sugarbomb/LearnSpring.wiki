@@ -37,4 +37,45 @@
 ```
 4. 用户访问 /index 首先提交到名为springmvc的Servlet，在springmvc-servlet配置中，判断 /indexIndex的处理类为IndexController
 5. 中指定跳转到页面index.jsp，并传递message数据
-5. 在index.jsp中显示message信息
+5. 在index.jsp中显示message信息  
+
+## 使用注解的方式进行跳转  
+1. 修改IndexController类  
+> - 在类前面加上@Controller  
+> - 在方法handleRequest 前面加上 @RequestMapping("/index")
+```
+{
+——> @Controller 表示该类是一个控制器
+public class IndexController { 
+——> @RequestMapping("/index") 对路径/index的访问会映射到该方法上
+    public ModelAndView handleRequest(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        ModelAndView mav = new ModelAndView("index");
+        mav.addObject("message", "Hello Spring MVC");
+        return mav;
+    }
+  }
+}
+```
+2. 从包下扫描有@Controller注解的类
+` <context:component-scan base-package="包名" /> ` 
+```
+{
+——> <context:component-scan base-package="controller" />
+    <bean id="irViewResolver"
+        class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/page/" />
+        <property name="suffix" value=".jsp" />
+    </bean>
+
+下面的映射配置都可以注释掉了
+<!--     <bean id="simpleUrlHandlerMapping" -->
+<!--         class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping"> -->
+<!--         <property name="mappings"> -->
+<!--             <props> -->
+<!--                 <prop key="/index">indexController</prop> -->
+<!--             </props> -->
+<!--         </property> -->
+<!--     </bean> -->
+<!--     <bean id="indexController" class="controller.IndexController"></bean> -->
+}
+```
