@@ -1,5 +1,5 @@
 # Hello Spring MVC  
-## 
+## 使用配置的方式进行跳转
 1. 用户访问 /index
 2. 配置web.xml文件 
  配置org.springframework.web.servlet.**DispatcherServlet**，相当于一个入口，所有的访问都会提交到一个Servlet，比如叫他"springmvc" 
