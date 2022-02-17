@@ -1,4 +1,4 @@
-# Hello Spring MVC   
+# Hello MVC   
 ## MVC
 - 模型  
 > 封装**数据**和**业务**逻辑。代码，对象，存取数据库 
