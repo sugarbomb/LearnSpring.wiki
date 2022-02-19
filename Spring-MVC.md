@@ -66,3 +66,5 @@ public String ab(){
 > 在方法里 可以处理多种对象 如 httpseesion 流（inputstraem） 表单对象  
 > 如 ` dosoming（HttpSeetion httpseesion）{} ` 
 > 在可以返回多种类型的对象 如 modelandview model map callback 等
+
+## 应用@Autowired和@Service进行依赖注入
