@@ -67,4 +67,18 @@ public String ab(){
 > 如 ` dosoming（HttpSeetion httpseesion）{} ` 
 > 在可以返回多种类型的对象 如 modelandview model map callback 等
 
-## 应用@Autowired和@Service进行依赖注入
+## 应用@Autowired进行依赖注入  
+@Autowired注解  
+是将依赖注入到SpringMVC容器最简单的方法，为了能被作为依赖注入，类必须为commponent类型  
+## 请求参数&路径变量 
+### 传值给服务器 
+- 请求参数  
+> 请求参数和路径变量都可以发送信息给服务器，   
+请求参数的使用 @RequestParam     
+**请求端url** /adada ? name="abc"  
+**接收端** `public void dosomg（@RequestParam String a）{}  在方法形参上`使用@RequestParam注解标注变量  
+- 路径变量 @RequestMapping @PathVariable  
+> **请求端url** /abc 直接写上值即可  
+**接收端** @RequestMapping("/kkkkk/{name}") 在方法上定义了一个名为name的路径变量    
+> `public void dosomg（@PathVariable String name）{} 在参数上的变量要**同名**    
+当方法被调用时 SpringMVC会将url上的值复制到路径变量上,非字符串的变量类型SpringMVC也会尽可能的自动转换·
