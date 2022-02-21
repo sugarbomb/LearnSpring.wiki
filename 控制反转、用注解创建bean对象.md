@@ -1,6 +1,6 @@
-# applicationContext.xml和bean
+# Spring配置文件和bean
 
-## 添加bean对象 并注值 
+## 在xml文件中添加bean 并注值 
 ``` 
 {
 <?xml version="1.0" encoding="UTF-8"?>
@@ -14,7 +14,9 @@
 </beans>
 }
 ```
-## 用context对象 控制反转 
+> id 是自定义名称 唯一值 可以没有 spring会提供默认值  
+class 类的全限定名称 ，Spring会通过反射机制创建对象 放入一个map对象中 map.put(id,对象)
+## 用context对象 控制反转  
 ```
 {    
     ApplicationContext context = new ClassPathXmlApplicationContext(new String[] { "applicationContext.xml" });  
