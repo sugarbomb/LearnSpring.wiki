@@ -8,7 +8,9 @@ Welcome to the LearnSpring wiki!
 DI的多种形式  
 1. set注入 
 > 在xml文件中声明 使用<property>标签 
-以<property name="属性" value="值">的形式
+以<property name="属性" value="值">的形式 实际上是调用对象的set方法 
+
+2. 构造注入
 
 Spring通过依赖注入的形式实现了反转控制，在Spring中通过对象名词就可以获取对象， 
 Spring底层的是通过**反射**机制创建对象和赋值  
