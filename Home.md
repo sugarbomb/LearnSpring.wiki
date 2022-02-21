@@ -3,8 +3,12 @@ Welcome to the LearnSpring wiki!
 ## IOC (Inversion Of Control 反转控制)  
 > IOC是Spring的基础，简单说就是交由Spring创建对象
 ## DI (Dependency Inject 依赖注入)  
-> 简单地说就是拿到的对象的属性，已经被**注入**好相关值了，直接使用即可。  
-依赖是指一种关系，注入是指赋值  
+> **依赖**是指一种**关系**，**注入**是指**赋值**  
+
+DI的多种形式  
+1. set注入 
+> 在xml文件中声明 使用<property>标签 
+以<property name="属性" value="值">的形式
 
 Spring通过依赖注入的形式实现了反转控制，在Spring中通过对象名词就可以获取对象， 
 Spring底层的是通过**反射**机制创建对象和赋值  
