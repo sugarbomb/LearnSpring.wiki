@@ -8,7 +8,8 @@ Welcome to the LearnSpring wiki!
 DI的多种形式  
 1. set注入 
 > 在xml文件中声明 使用<property>标签 
-以<property name="属性" value="值">的形式 实际上是调用对象的set方法 
+以<property name="属性" value="值">的形式 实际上是调用对象的set方法  
+> set引用注入 
 
 2. 构造注入
 
