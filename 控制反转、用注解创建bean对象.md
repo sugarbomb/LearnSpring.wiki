@@ -33,7 +33,7 @@ class 类的全限定名称 ，Spring会通过反射机制创建对象 放入一
 }
 ```
 > applicationContext.xml是Spring的核心配置文件，  
-### 在Product对象a中注入另一个对象b
+### 引用类型的set注入
 ``` 
 {
     <bean name="a" class="com.aaaa">
@@ -41,7 +41,7 @@ class 类的全限定名称 ，Spring会通过反射机制创建对象 放入一
     </bean>
     <bean name="b" class="com.bbbb">
         <property name="...>
-        <property ref="a" />
+     ---->   <property ref="a" />
     </bean>
 }
 ```
