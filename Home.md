@@ -16,7 +16,7 @@ DI的多种形式
 > 以`constructor以<constructor name="形参名" value="值"/>`的形式 使用有参构造器进行赋值    
 
 3. 自动注入   
-> 对需要引用注入的bean 按 **同名或同源的形式** 进行自动匹配注入  
+> Spring对需要引用注入的bean 按 **同名或同源** 的形式 进行自动匹配注入  
 `<bean id="" class="" autowrie="byName">`或者  
 `<bean id="" class="" autowrie="byType">`   
 
