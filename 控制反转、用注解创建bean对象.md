@@ -76,18 +76,3 @@ public class a{
     }
 }
 ```
-
-## 通过使用**注解**进行bean对象的声明  
-修改applicationContext.xml，什么都去掉，只新增：
-`` <context:component-scan base-package="com.how2java.pojo"/> ``
-```{<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
-...
-    <context:component-scan base-package="com.how2java.pojo"/>
-     其作用是告诉Spring，bean都放在com.how2java.pojo这个包下
-</beans>
-}
-```
-### 为Product类加上@Component注解，即表明此类是bean
-``` @Component("p")```  
-```public class Product {```
