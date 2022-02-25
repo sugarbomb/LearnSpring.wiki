@@ -1,6 +1,7 @@
 # Spring配置文件和bean
 
-## 在xml文件中添加bean
+## xml文件
+### 在xml文件中添加bean
 ``` 
 {
 <?xml version="1.0" encoding="UTF-8"?>
@@ -19,6 +20,9 @@
 > id 是自定义名称 唯一值 可以没有 spring会提供默认值  
 class 类的全限定名称 ，Spring会通过反射机制创建对象 放入一个map对象中 map.put(id,对象)
 
+### 包含关系的xml文件的组合使用  
+> `<import resource="classpath:xx/xx.xml" />` 导入其他配置文件，  
+也可以用通配符 spring-*.xml  
 
 ## 创建容器
 ```
