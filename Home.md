@@ -15,6 +15,11 @@ DI的多种形式
 2. 构造注入  
 > 以`constructor以<constructor name="形参名" value="值"/>`的形式 使用有参构造器进行赋值    
 
+3. 自动注入   
+> 对需要引用注入的bean 按 **同名或同源的形式** 进行自动匹配注入  
+`<bean id="" class="" autowrie="byName">`或者  
+`<bean id="" class="" autowrie="byType">`   
+
 Spring通过依赖注入的形式实现了反转控制，在Spring中通过对象名词就可以获取对象， 
 Spring底层的是通过**反射**机制创建对象和赋值  
 Spring是一个基于IOC和AOP的结构J2EE系统的**框架**
