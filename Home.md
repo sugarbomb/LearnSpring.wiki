@@ -1,7 +1,15 @@
 Welcome to the LearnSpring wiki!
 # Spring IOC DI
 ## IOC (Inversion Of Control 反转控制)  
-> IOC是Spring的基础，简单说就是交由Spring创建对象
+> IOC是Spring的基础，简单说就是交由Spring创建对象  
+
+哪些对象适合交由容器管理？  
+- service对象 ，dao对象  
+- 工具类对象  
+
+哪些对象不适合交由容器管理？  
+- 动态更改数据的实体类  
+- servlet lisnter filter原由Tomcat管理的对象  
 ## DI (Dependency Inject 依赖注入)  
 > **依赖**是指一种**关系**，**注入**是指**赋值**  
 
