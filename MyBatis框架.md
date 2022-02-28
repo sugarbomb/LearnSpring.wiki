@@ -49,4 +49,6 @@ DAO层过于简单，对象组装的工作量较大。
 多参数时，使用不方便，功能不够强大。（目前支持的方法有map、对象、注解@param以及默认采用012索引位的方式）
 缓存使用不当，容易产生脏数据。```
 # Spring 配置文件全部配置
-![image](https://user-images.githubusercontent.com/60007266/155995353-0ee7c7b2-16ea-43d8-8f21-edaacbc0cccb.png)
+1. 数据源的配置
+2. 注册 SqlSessionFactoryBean
+3.  定义 Mapper 扫描配置器 MapperScannerConfigurer
