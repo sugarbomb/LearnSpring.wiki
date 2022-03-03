@@ -57,4 +57,32 @@ Spring 默认的事务传播行为。
 * 默认事务超时时限  
 常量 TIMEOUT_DEFAULT 定义了事务超时时限，超则回滚。
 注意，事务的超时时限起作用的条件比较多，且超时的时间计算点较复杂。所以，该值一般就使用默认值即可。
+## Spring事务两种实现方式
+- @Transactional （Spring自带,适合中小型的项目，使用方便效率搞）
+1. 声明事务管理器
+2. 开启注解驱动
+3. 业务层 **public** 方法加入事务属性
+> @Transactional 的所有可选属性如下所示：
+*  propagation：用于设置事务传播属性。该属性类型为 Propagation 枚举，
+默认值为 Propagation.REQUIRED。
+*  isolation：用于设置事务的隔离级别。该属性类型为 Isolation 枚举，默认
+值为 Isolation.DEFAULT。
+*  readOnly：用于设置该方法对数据库的操作是否是只读的。该属性为
+boolean，默认值为 false。
+*  timeout：用于设置本操作与数据库连接的超时时限。单位为秒，类型为 int，
+默认值为-1，即没有时限。
+*  rollbackFor：指定需要回滚的异常类。类型为 Class[]，默认值为空数组。
+当然，若只有一个异常类时，可以不使用数组。
+*  rollbackForClassName：指定需要回滚的异常类类名。类型为 String[]，默
+认值为空数组。当然，若只有一个异常类时，可以不使用数组。
+*  noRollbackFor：指定不需要回滚的异常类。类型为 Class[]，默认值为空数
+组。当然，若只有一个异常类时，可以不使用数组。
+*  noRollbackForClassName：指定不需要回滚的异常类类名。类型为 String[]，
+默认值为空数组。当然，若只有一个异常类时，可以不使用数组  
+![image](https://user-images.githubusercontent.com/60007266/156587856-5bf3aa45-9a5c-46f7-904b-c460bd02afd1.png)
 
+- 使用Aspectj的AOP匹配事务名称添加切入点的声明式事务 （事务和代码分离，适合大型项目）
+1. aspectj 的依赖 
+2. 在容器中添加事务管理器（使用 XML 配置添加事务及其属性）
+3. 指定要给哪些方法式织入事务
+4. AOP配置 指定将配置好的事务通知，织入给谁。
