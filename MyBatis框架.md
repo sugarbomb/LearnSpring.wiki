@@ -36,7 +36,8 @@ Hibernate作为较为流行的Java ORM框架，它确实编程简易，需要我
 4. 提供对象关系映射标签，支持对象关系组建维护
 5. 提供xml标签，支持编写动态sql。
 ## Mybatis的缺点
-```sql工作量很大，尤其是字段多、关联表多时，更是如此。
+```
+sql工作量很大，尤其是字段多、关联表多时，更是如此。
 sql依赖于数据库，导致数据库移植性差。
 由于xml里标签id必须唯一，导致DAO中方法不支持方法重载。
 字段映射标签和对象关系映射标签仅仅是对映射关系的描述，具体实现仍然依赖于sql。（比如配置了一对多Collection标签，如果sql里没有join子表或查询子表的话，查询后返回的对象是不具备对象关系的，即Collection的对象为null）
@@ -47,8 +48,12 @@ DAO层过于简单，对象组装的工作量较大。
 若不查询主键字段，容易造成查询出的对象有“覆盖”现象。
 参数的数据类型支持不完善。（如参数为Date类型时，容易报没有get、set方法，需在参数上加@param）
 多参数时，使用不方便，功能不够强大。（目前支持的方法有map、对象、注解@param以及默认采用012索引位的方式）
-缓存使用不当，容易产生脏数据。```
+缓存使用不当，容易产生脏数据。
+```
+
 # Spring 配置文件全部配置
+
+![image](https://user-images.githubusercontent.com/60007266/156574295-41a6f0db-4963-4826-a6fd-5642e0dfa3c8.png)  
 1. 数据源的配置
 2. 注册 SqlSessionFactoryBean
-3.  定义 Mapper 扫描配置器 MapperScannerConfigurer
+3.  定义 Mapper 扫描配置器 MapperScannerConfigurer  
